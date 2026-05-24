@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI 半导体深度分析 Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+background:#050816;
+color:#e5e7eb;
+font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;
+display:flex;
+}
+aside{
+width:260px;
+height:100vh;
+position:fixed;
+left:0;
+top:0;
+overflow:auto;
+background:#0b1120;
+border-right:1px solid rgba(255,255,255,.08);
+padding:24px;
+}
+main{
+margin-left:260px;
+padding:30px;
+width:100%;
+}
+.logo{
+font-size:30px;
+font-weight:700;
+color:#60a5fa;
+margin-bottom:28px;
+}
+nav a{
+display:block;
+padding:12px 14px;
+margin-bottom:8px;
+border-radius:12px;
+color:#cbd5e1;
+text-decoration:none;
+transition:.2s;
+}
+nav a:hover{
+background:#111827;
+color:#60a5fa;
+}
+.hero{
+background:linear-gradient(135deg,#111827,#0f172a);
+border:1px solid rgba(255,255,255,.08);
+padding:34px;
+border-radius:26px;
+margin-bottom:28px;
+}
+.hero h1{
+font-size:42px;
+color:#60a5fa;
+margin-bottom:10px;
+}
+.hero p{
+color:#94a3b8;
+font-size:17px;
+}
+.card{
+background:#0f172a;
+border:1px solid rgba(255,255,255,.08);
+border-radius:24px;
+padding:26px;
+margin-bottom:26px;
+box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.card h2{
+font-size:30px;
+margin-bottom:18px;
+color:#60a5fa;
+}
+.tag{
+display:inline-block;
+background:#1e293b;
+padding:5px 10px;
+border-radius:999px;
+font-size:12px;
+margin-left:8px;
+color:#7dd3fc;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:18px;
+margin-top:18px;
+}
+.panel{
+background:#111827;
+padding:18px;
+border-radius:18px;
+border:1px solid rgba(255,255,255,.06);
+}
+.panel h3{
+margin-bottom:14px;
+color:#7dd3fc;
+}
+.panel ul{
+padding-left:18px;
+line-height:1.9;
+color:#cbd5e1;
+}
+table{
+width:100%;
+border-collapse:collapse;
+}
+th,td{
+padding:12px;
+border-bottom:1px solid rgba(255,255,255,.08);
+text-align:left;
+}
+th{color:#94a3b8}
+.good{color:#4ade80}
+.bad{color:#f87171}
+.chart-box{
+height:280px;
+margin-top:18px;
+}
+.footer{
+text-align:center;
+margin-top:40px;
+color:#64748b;
+}
+@media(max-width:900px){
+body{display:block}
+aside{position:relative;width:100%;height:auto}
+main{margin-left:0}
+}
+</style>
+</head>
+<body>
+<aside>
+<div class="logo">AI 资产库</div>
+<nav>
+<a href="#amd">AMD</a>
+<a href="#broadcom">博通</a>
+<a href="#micron">美光</a>
+<a href="#marvell">迈威尔科技</a>
+<a href="#qualcomm">高通</a>
+<a href="#cisco">思科</a>
+<a href="#nokia">诺基亚</a>
+<a href="#alab">ALAB</a>
+<a href="#vet">VET</a>
+<a href="#sandisk">闪迪</a>
+<a href="#rank">排行榜</a>
+</nav>
+</aside>
+<main>
+<div class="hero">
+<h1>AI 半导体投资分析</h1>
+<p>成长性 / 确定性 / AI逻辑 / 估值 / 产业链 / 风险分析</p>
+</div>
+
+<section id="amd" class="card">
+<h2>AMD <span class="tag">AI GPU</span></h2>
+<div class="grid">
+<div class="panel"><h3>核心逻辑</h3><ul><li>AI GPU 第二极</li><li>MI300 系列增长</li><li>数据中心业务扩张</li></ul></div>
+<div class="panel"><h3>优势</h3><ul><li class="good">CPU+GPU 双布局</li><li class="good">成长性极强</li><li class="good">AI 主线核心</li></ul></div>
+<div class="panel"><h3>风险</h3><ul><li class="bad">生态弱于 NVIDIA</li><li class="bad">估值波动大</li><li class="bad">AI竞争激烈</li></ul></div>
+</div>
+<div class="chart-box"><canvas id="amdChart"></canvas></div>
+</section>
+
+<section id="broadcom" class="card">
+<h2>博通 Broadcom <span class="tag">AI ASIC</span></h2>
+<div class="grid">
+<div class="panel"><h3>产业链</h3><ul><li>Google TPU</li><li>Meta AI 集群</li><li>AI 网络交换</li></ul></div>
+<div class="panel"><h3>护城河</h3><ul><li class="good">客户绑定极深</li><li class="good">高现金流</li><li class="good">软件+硬件双护城河</li></ul></div>
+<div class="panel"><h3>风险</h3><ul><li class="bad">估值较高</li><li class="bad">CapEx周期波动</li></ul></div>
+</div>
+</section>
+
+<section id="micron" class="card">
+<h2>美光 Micron <span class="tag">HBM</span></h2>
+<div class="grid">
+<div class="panel"><h3>主营业务</h3><ul><li>DRAM</li><li>NAND Flash</li><li>HBM 高带宽内存</li></ul></div>
+<div class="panel"><h3>AI逻辑</h3><ul><li class="good">HBM需求爆发</li><li class="good">绑定NVIDIA供应链</li></ul></div>
+<div class="panel"><h3>风险</h3><ul><li class="bad">存储周期性极强</li><li class="bad">三星竞争压力</li></ul></div>
+</div>
+</section>
+
+<section id="marvell" class="card">
+<h2>迈威尔科技 Marvell <span class="tag">AI 网络</span></h2>
+<div class="grid">
+<div class="panel"><h3>定位</h3><ul><li>AI 高速互联</li><li>光模块芯片</li><li>数据中心网络</li></ul></div>
+<div class="panel"><h3>机会</h3><ul><li class="good">AI集群扩张</li><li class="good">高速网络需求</li></ul></div>
+<div class="panel"><h3>风险</h3><ul><li class="bad">依赖云厂商资本开支</li><li class="bad">高波动成长股</li></ul></div>
+</div>
+</section>
+
+<section id="qualcomm" class="card">
+<h2>高通 Qualcomm <span class="tag">端侧AI</span></h2>
+<div class="grid">
+<div class="panel"><h3>增长方向</h3><ul><li>AI 手机</li><li>AI PC</li><li>汽车芯片</li></ul></div>
+<div class="panel"><h3>优势</h3><ul><li class="good">现金流稳定</li><li class="good">专利壁垒高</li></ul></div>
+<div class="panel"><h3>风险</h3><ul><li class="bad">苹果基带替代</li><li class="bad">手机市场放缓</li></ul></div>
+</div>
+</section>
+
+<section id="cisco" class="card">
+<h2>思科 Cisco</h2>
+<div class="grid">
+<div class="panel"><h3>核心业务</h3><ul><li>企业网络</li><li>交换机</li><li>网络安全</li></ul></div>
+<div class="panel"><h3>特点</h3><ul><li class="good">机构偏好高</li><li class="good">稳定现金流</li></ul></div>
+<div class="panel"><h3>问题</h3><ul><li class="bad">成长性一般</li><li class="bad">AI弹性较弱</li></ul></div>
+</div>
+</section>
+
+<section id="nokia" class="card">
+<h2>诺基亚 Nokia</h2>
+<div class="grid">
+<div class="panel"><h3>业务</h3><ul><li>5G 基站</li><li>运营商网络</li><li>通信基础设施</li></ul></div>
+<div class="panel"><h3>逻辑</h3><ul><li class="good">低估值</li><li class="good">周期修复</li></ul></div>
+<div class="panel"><h3>缺点</h3><ul><li class="bad">行业内卷</li><li class="bad">成长性偏弱</li></ul></div>
+</div>
+</section>
+
+<section id="alab" class="card">
+<h2>ALAB <span class="tag">高成长</span></h2>
+<div class="grid">
+<div class="panel"><h3>市场故事</h3><ul><li>AI 网络互联</li><li>超高成长</li></ul></div>
+<div class="panel"><h3>机会</h3><ul><li class="good">营收爆发</li><li class="good">机构关注度高</li></ul></div>
+<div class="panel"><h3>风险</h3><ul><li class="bad">估值泡沫风险</li><li class="bad">高波动</li></ul></div>
+</div>
+</section>
+
+<section id="vet" class="card">
+<h2>VET</h2>
+<div class="grid">
+<div class="panel"><h3>定位</h3><ul><li>加密题材资产</li><li>供应链区块链叙事</li></ul></div>
+<div class="panel"><h3>特点</h3><ul><li class="good">情绪弹性高</li></ul></div>
+<div class="panel"><h3>风险</h3><ul><li class="bad">监管风险</li><li class="bad">高波动</li></ul></div>
+</div>
+</section>
+
+<section id="sandisk" class="card">
+<h2>闪迪 SanDisk</h2>
+<div class="grid">
+<div class="panel"><h3>业务</h3><ul><li>SSD</li><li>消费存储</li><li>NAND</li></ul></div>
+<div class="panel"><h3>特点</h3><ul><li class="good">品牌认知高</li></ul></div>
+<div class="panel"><h3>问题</h3><ul><li class="bad">AI相关性较弱</li><li class="bad">消费电子疲软</li></ul></div>
+</div>
+</section>
+
+<section id="rank" class="card">
+<h2>排行榜</h2>
+<div class="grid">
+<div class="panel">
+<h3>未来增长</h3>
+<table>
+<tr><th>排名</th><th>公司</th></tr>
+<tr><td>1</td><td>ALAB</td></tr>
+<tr><td>2</td><td>AMD</td></tr>
+<tr><td>3</td><td>博通</td></tr>
+<tr><td>4</td><td>美光</td></tr>
+<tr><td>5</td><td>迈威尔</td></tr>
+</table>
+</div>
+<div class="panel">
+<h3>确定性</h3>
+<table>
+<tr><th>排名</th><th>公司</th></tr>
+<tr><td>1</td><td>博通</td></tr>
+<tr><td>2</td><td>高通</td></tr>
+<tr><td>3</td><td>思科</td></tr>
+<tr><td>4</td><td>美光</td></tr>
+<tr><td>5</td><td>AMD</td></tr>
+</table>
+</div>
+</div>
+</section>
+
+<div class="footer">AI Semiconductor Deep Research Dashboard</div>
+</main>
+<script>
+new Chart(document.getElementById('amdChart'), {
+ type:'line',
+ data:{
+ labels:['2023','2024','2025E','2026E'],
+ datasets:[{
+ label:'AMD AI业务增长',
+ data:[10,20,45,70],
+ tension:.4,
+ borderColor:'#60a5fa'
+ }]
+ },
+ options:{
+ responsive:true,
+ maintainAspectRatio:false,
+ plugins:{legend:{labels:{color:'#fff'}}},
+ scales:{
+ x:{ticks:{color:'#94a3b8'}},
+ y:{ticks:{color:'#94a3b8'}}
+ }
+ }
+});
+</script>
+</body>
+</html>
